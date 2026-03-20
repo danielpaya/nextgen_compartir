@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Emprende NDS</title>
+    <meta name="description"
+        content="Fortalecimiento de los Emprendimientos para los Jovenes en el Departamento Norte de Santander. Postúlate ahora.">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0YZQBFJZCL"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-0YZQBFJZCL');
+    </script>
+
+</head>
+
+<body>
+
+    <!-- Modal for Video/Image -->
+    <div id="media-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Ribbon -->
+    <div class="top-ribbon">
+        <p>Fortaleciendo el Emprendimiento Juvenil – Norte de Santander 2026</p>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="header-logos">
+                    <img src="img/LOGO SDEYP..png" alt="SDEYP">
+                    <img src="img/LOGO NEXT GEN .png" alt="NextGen">
+
+                </div>
+
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#proyecto">Nuestro Proyecto</a></li>
+                    <li><a href="#criterios">Postúlate</a></li>
+                    <li><a href="#comunidad">Comunidad</a></li>
+                    <li><a href="#vitrina">Vitrina</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section (A) -->
+    <section id="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <a href="#criterios" class="btn btn-primary" data-aos="fade-up" data-aos-delay="400">Conoce los
+                requisitos</a>
+        </div>
+    </section>
+
+    <!-- Counter Section (B - Part of Data) -->
+    <section id="counter-section">
+        <div class="container">
+            <!-- Counter Section (B - Part of Data)
+            <div class="counter-box">
+                <h3 id="postulaciones-count">0</h3>
+                <p>Jóvenes Postulados</p>
+            </div>
+             -->
+        </div>
+    </section>
+
+
+    <!-- Nuestro Proyecto (B) -->
+    <section id="proyecto" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Nuestro Proyecto</h2>
+            <img src="img/LOGO SDEYP..png" alt="SDEYP Logo" class="project-logo">
+            <div class="content-block text-center">
+                <p class="lead-text">NextGen Emprende NDS es una iniciativa dedicada a identificar, potenciar y
+                    visibilizar el talento joven de Norte de Santander.</p>
+                <div class="about-grid mt-4">
+                    <div class="about-card">
+                        <i class="fa-solid fa-bullseye"></i>
+                        <h3>Objetivo General</h3>
+                        <p>Aumentar el desarrollo productivo de jóvenes emprendedores en el departamento Norte de
+                            Santander, mediante el fortalecimiento de sus capacidades empresariales, la consolidación de
+                            sus unidades productivas y la generación de condiciones favorables para su sostenibilidad y
+                            formalización.
+                            El proyecto busca promover la inclusión económica de la juventud, mejorar su acceso a
+                            recursos técnicos, financieros y formativos, e impulsar el crecimiento de iniciativas
+                            emprendedoras que contribuyan a la diversificación económica y al desarrollo territorial
+                            sostenible del departamento.
+                        </p>
+                    </div>
+                    <div class="about-card">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <h3>Enfoque Regional</h3>
+                        <p>Si tienes entre 18 y 28 años al momento de la postulación, eres colombiano(a),
+                            resides en uno de los municipios priorizados conforme a los criterios de impacto territorial
+                            y potencial emprendedor joven,
+                            y cuentas con un emprendimiento con un mínimo de seis (6) meses de funcionamiento, ¡esta
+                            convocatoria es para ti!
+                            Municipios priorizados:
+                        </p>
+
+                        <div class="municipios-internal-grid">
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Ábrego</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Arboledas</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Bochalema</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Cáchira</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Chitagá</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Convención</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Cúcuta</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> El Carmen</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> El Zulia</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> La Playa de Belén</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Los Patios</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Ocaña</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Pamplona</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Puerto Santander</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Salazar de las Palmas</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> San Calixto</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Sardinata</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Teorama</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Tibú</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Toledo</div>
+                            <div class="m-item"><i class="fa-solid fa-location-dot"></i> Villa del Rosario</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consulta de Resultados (Nueva Sección) -->
+    <section id="consulta-resultados" class="section-padding" style="background-color: #f0f4f8;">
+        <div class="container text-center">
+            <h2 class="section-title">Consulta si fuiste seleccionado</h2>
+            <p class="lead-text" style="margin-bottom: 25px;">
+                Ingresa tu número de cédula para verificar si tu emprendimiento fue seleccionado en el programa
+                <strong>NEXTGEN EMPRENDE NDS</strong>.
+            </p>
+            <div
+                style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; max-width: 600px; margin: 0 auto;">
+                <input type="text" id="cedula-input" class="form-control" placeholder="Ingresa tu número de cédula"
+                    style="max-width: 350px; text-align: center; font-size: 1.1rem; padding: 12px; border-radius: 8px; border: 1px solid #ced4da; width: 100%;">
+                <button id="btn-consultar-resultado" class="btn btn-primary"
+                    style="padding: 12px 25px; font-size: 1.1rem; border-radius: 8px;">
+                    Consultar resultado
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guía para la Inscripción (Nueva Sección) -->
+    <section id="guia-inscripcion" class="section-padding ">
+        <div class="container">
+            <h2 class="section-title">Guía para la Inscripción</h2>
+
+            <p class="video-description">
+                ¿Quieres inscribirte a NextGen Emprende NDS y no sabes cómo llenar el formulario?<br>
+                En este video te explicamos de manera sencilla y paso a paso cómo hacerlo correctamente.<br>
+                Míralo completo y realiza tu inscripción sin complicaciones.
+            </p>
+
+            <div class="video-institucional-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/HUmB-Dqsl1M"
+                    title="Guía de Inscripción NextGen Emprende NDS"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Criterios de Postulación (C) -->
+    <section id="criterios" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Requisitos de Postulación</h2>
+            <div class="criterios-container">
+
+                <h3 class="info-heading">
+                    <i class="fa-solid"></i>
+                    Para participar en el proyecto NEXTGEN EMPRENDE NDS, los postulantes deberán cumplir con los
+                    siguientes criterios mínimos:
+                </h3>
+
+                <ul class="requirements-list">
+                    <li><i class="fa-solid fa-check"></i> 1. Ser ciudadano(a) colombiano(a).</li>
+                    <li><i class="fa-solid fa-check"></i> 2. Tener una edad comprendida entre dieciocho (18) y
+                        veintiocho (28) años al momento de la postulación.</li>
+                    <li><i class="fa-solid fa-check"></i> 3. Residir en alguno de los municipios habilitados del
+                        departamento de Norte de Santander, a saber:
+                        Ábrego, Arboledas, Bochalema, Cáchira, Chitagá, Convención, Cúcuta, El Carmen, El Zulia, La
+                        Playa, Los Patios, Ocaña, Pamplona, Puerto Santander, Salazar de las Palmas, San Calixto,
+                        Sardinata, Teorama, Tibú, Toledo y Villa del Rosario.
+                    </li>
+                    <li><i class="fa-solid fa-check"></i> 4. Contar con un emprendimiento con una antigüedad mínima de
+                        seis (6) meses de actividad.</li>
+                    <div class="tdr-box">
+                        <div class="tdr-content">
+                            <i class="fa-solid fa-file-pdf tdr-icon"></i>
+                            <div class="tdr-text">
+                                <strong>Términos de Referencia (TDR)</strong>
+                                <p>Consulta los requisitos habilitantes, criterios de evaluación y cronograma oficial.
+                                    La
+                                    participación implica la aceptación de estas condiciones.</p>
+                            </div>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1qT4eT1cZH48jkzFn_DD3_ujujJ_Xdn21/view?usp=drive_link"
+                            target="_blank" class="btn-tdr">
+                            Ver guía <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </a>
+                    </div>
+
+                    <div class="tdr-box">
+                        <div class="tdr-content">
+                            <i class="fa-solid fa-file-pdf tdr-icon"></i>
+                            <div class="tdr-text">
+                                <strong>Adenda a los términos de Referencia (TDR)</strong>
+                                <p>Conoce los ajustes en las fechas de publicación de resultados del proceso de
+                                    selección.</p>
+                            </div>
+                        </div>
+                        <a href="https://drive.google.com/file/d/1VeM2BaILwohjM5cq0_1pgwD26nJ3t4-9/view?usp=sharing"
+                            target="_blank" class="btn-tdr">
+                            Ver guía <i class="fa-solid fa-cloud-arrow-down"></i>
+                        </a>
+                    </div>
+
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fuentes de verificacion (C) -->
+    <section id="criterios" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Fuentes de Verificación</h2>
+            <div class="criterios-container">
+
+                <h3 class="info-heading">
+                    <i class="fa-solid"></i>
+                    El cumplimiento de los requisitos de postulación deberá acreditarse mediante la presentación de los
+                    siguientes documentos:
+                </h3>
+
+                <ul class="requirements-list">
+                    <li><i class="fa-solid fa-check"></i>Copia del documento de identidad</li>
+                    <li><i class="fa-solid fa-check"></i>Certificado de Cámara de Comercio, en caso de emprendimientos
+                        formalizados.</li>
+                    <li><i class="fa-solid fa-check"></i>Evidencias del emprendimiento no formalizado (documento con
+                        evidencia de publicaciones en redes sociales y/o listado de clientes que demuestren su
+                        funcionamiento). </li>
+                    <li><i class="fa-solid fa-check"></i>Certificado de residencia expedido por la alcaldía municipal
+                        correspondiente, y/o juntas de acción comunal debidamente constituidas y legalizadas.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Criterios de Evaluación de los beneficiarios:  (C) -->
+    <section id="criterios" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Criterios de Evaluación de los beneficiarios: </h2>
+            <div class="criterios-container">
+
+
+                <h3 class="info-heading">
+                    <i class="fa-solid "></i>
+                    Adicionalmente, los postulantes deberán adjuntar los siguientes documentos para efectos del proceso
+                    de
+                    evaluación y preselección:
+                </h3>
+
+                <div class="evaluation-grid">
+                    <!-- Carta de Postulación -->
+                    <div class="evaluation-card">
+                        <div class="evaluation-card-header">
+                            <h4 class="evaluation-card-title "><i class="fa-solid fa-check"></i> Carta de Postulación
+                            </h4>
+                        </div>
+                        <div class="evaluation-card-body ">
+                            <p class="evaluation-card-description">
+                                El emprendedor deberá manifestar, mediante un <strong>escrito o formato
+                                    institucional</strong>, su interés, motivación y disposición para participar en el
+                                proceso de fortalecimiento empresarial, así como su compromiso para cumplir las etapas,
+                                actividades y responsabilidades establecidas por el proyecto.
+                            </p>
+                            <div class="evaluation-highlight">
+                                <i class="fa-solid fa-lightbulb"></i> Debe incluir: motivación y compromiso
+                            </div>
+                            <div class="evaluation-highlight">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                Este documento es una guía orientativa para que puedas
+                                elaborar tu carta de postulación. No es obligatorio seguirlo de forma literal; siéntete
+                                libre de adaptarlo a tu experiencia, tu emprendimiento y tus motivaciones.
+                                <a href="https://drive.google.com/file/d/16D0HakvxoKvg82R0DgeHZiv-zbhZeJa3/view?usp=sharing"
+                                    target="_blank"
+                                    style="display: inline-block; margin-left: 10px; padding: 6px 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 5px; font-size: 0.9rem; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;"
+                                    onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(102, 126, 234, 0.4)';"
+                                    onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                                    Ver guía <i class="fa-solid fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informe Ejecutivo 
+                    
+                    <a href="https://drive.google.com/file/d/16D0HakvxoKvg82R0DgeHZiv-zbhZeJa3/view?usp=sharing"
+                                target="_blank" style="text-decoration: none; color: inherit;">
+                                <div class="evaluation-highlight">
+                                    Este documento es una guía orientativa para que puedas elaborar tu carta de
+                                    postulación. No es obligatorio seguirlo de forma literal; siéntete libre de
+                                    adaptarlo a tu experiencia, tu emprendimiento y tus motivaciones.
+                                    <i class="fa-solid fa-file-lines"></i>
+                                </div>
+                    
+                    -->
+                    <div class="evaluation-card">
+                        <div class="evaluation-card-header">
+                            <h4 class="evaluation-card-title"><i class="fa-solid fa-check"></i> Informe Ejecutivo del
+                                Emprendimiento</h4>
+                        </div>
+                        <div class="evaluation-card-body">
+                            <p class="evaluation-card-description">
+                                Documento ejecutivo donde presente el <strong>estado actual del emprendimiento</strong>,
+                                su
+                                trayectoria, innovación, evolución, modelo de negocio, capacidad de producción,
+                                principales
+                                logros, barreras enfrentadas y expectativas de crecimiento.
+                            </p>
+                            <div class="evaluation-highlight">
+                                <i class="fa-solid fa-ruler"></i> Extensión mínima: <strong>2 páginas</strong>
+                            </div>
+                            <p class="evaluation-card-description"
+                                style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                                Puede anexar registro fotográfico, certificados y cualquier otro documento de soporte y
+                                evidencia.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Video de Presentación -->
+                    <div class="evaluation-card">
+                        <div class="evaluation-card-header">
+                            <h4 class="evaluation-card-title"><i class="fa-solid fa-check"></i> Video de Presentación
+                            </h4>
+                        </div>
+                        <div class="evaluation-card-body">
+                            <p class="evaluation-card-description">
+                                Video que <strong>no supere 2 minutos</strong> para exponer el emprendimiento y la razón
+                                por
+                                la cual participa en la convocatoria. Debe indicar:
+                            </p>
+                            <ul style="margin: 15px 0 15px 20px; color: #555; line-height: 1.7;">
+                                <li>Nombre y edad</li>
+                                <li>Municipio</li>
+                                <li>Descripción del emprendimiento</li>
+                                <li>Prioridad de inversión y cómo mejoraría</li>
+                            </ul>
+                            <div class="evaluation-highlight">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Por ultimo, sube al cuestionario tu video.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Variables del Mercado -->
+                    <div class="evaluation-card">
+                        <div class="evaluation-card-header">
+                            <h4 class="evaluation-card-title"><i class="fa-solid fa-check"></i> Variables del Mercado
+                            </h4>
+                        </div>
+                        <div class="evaluation-card-body">
+                            <p class="evaluation-card-description">
+                                Documento describiendo las características del producto o servicio que comercializa,
+                                identificando:
+                            </p>
+                            <ul style="margin: 15px 0 0 20px; color: #555; line-height: 1.7;">
+                                <li><strong>Producto:</strong> Características principales</li>
+                                <li><strong>Precio:</strong> Estructura de precios</li>
+                                <li><strong>Distribución:</strong> Canales de distribución</li>
+                                <li><strong>Promoción:</strong> Estrategias de publicidad</li>
+                                <li>Análisis de la competencia</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documentos Adicionales -->
+                <div class="evaluation-simple-list">
+                    <div class="evaluation-simple-item">
+                        <i class="fa-solid fa-id-card"></i>
+                        <span>Certificado del Sisbén</span>
+                    </div>
+                    <div class="evaluation-simple-item">
+                        <i class="fa-solid fa-shield-heart"></i>
+                        <span>En caso de pertenecer a población vulnerable o de especial protección, documentación que
+                            lo
+                            certifique</span>
+                    </div>
+
+                    <div class="cta-container text-center mt-5">
+                        <a href="#" id="btn-postulacion" class="btn btn-primary btn-large">
+                            Postulación abierta del 13 al 17 de Febrero 2026 <i class="fa-solid fa-angle-right"></i>
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Comunidad Emprendedora (D) -->
+    <section id="comunidad" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Comunidad Emprendedora</h2>
+            <div id="emprendimientos-grid" class="cards-grid">
+                <!-- Dynamic Content Loading -->
+                <div class="loader">Cargando emprendimientos...</div>
+            </div>
+
+            <div class="cta-container text-center mt-5" style="margin-top: 40px;">
+                <a href="comunidad.html" class="btn btn-primary btn-large">
+                    Explora toda la comunidad emprendedora <i class="fa-solid fa-users-viewfinder"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vitrina NextGen (E) -->
+    <section id="vitrina" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Vitrina NextGen</h2>
+            <div id="vitrina-grid" class="gallery-grid">
+                <!-- Dynamic Content Loading -->
+                <div class="loader">Cargando galería...</div>
+            </div>
+
+            <div class="cta-container text-center mt-5" style="margin-top: 40px;">
+                <a href="noticias.html" class="btn btn-primary btn-large editorial-cta">
+                    Explora las actividades de NextGen <i class="fa-solid fa-newspaper"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rutas NextGen Section -->
+    <section id="rutas-nextgen" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Jornadas de Socialización NextGen</h2>
+            <div id="rutas-container" class="rutas-grid">
+                <div class="loader">Cargando rutas...</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map-section" class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">Conoce tu Región</h2>
+            <p class="section-subtitle">Municipios beneficiados en Norte de Santander</p>
+            <div id="map" style="height: 500px; border-radius: 10px; z-index: 1; margin-bottom: 40px;"></div>
+
+
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <h4>Gobernación de Norte de Santander</h4>
+                <p>Secretaría de Desarrollo Económico y Productividad</p>
+                <p>Email: <a href="mailto:nextgenemprendends@gmail.com ">nextgenemprendends@gmail.com</a>
+                </p>
+            </div>
+            <div class="footer-offices">
+                <h4>Oficinas</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 5px; color: #ddd;"><strong>Cúcuta:</strong> Centro Comercial Lecs, L-120
+                    </li>
+                    <li style="color: #ddd;"><strong>Ocaña:</strong> Centro Comercial Cañaveral, segundo piso oficina
+                        221</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Institutional Logos -->
+        <div class="footer-logos">
+            <img src="img/LOGO SDEYP..png" alt="SDEYP" class="footer-logo-large">
+            <img src="img/LOGO NEXT GEN .png" alt="Next Gen" class="footer-logo-large">
+            <img src="img/Consorcio NJ.png" alt="Consorcio NJ">
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 NextGen Emprende NDS. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Button -->
+    <!-- WhatsApp Floating Action Button -->
+    <div class="whatsapp-container">
+        <div class="whatsapp-options" id="whatsapp-options">
+            <a href="https://wa.me/573148804190" target="_blank" class="wa-option">
+                <span class="wa-label">Sede Cúcuta</span>
+                <div class="wa-icon-small"><i class="fa-brands fa-whatsapp"></i></div>
+            </a>
+            <a href="https://wa.me/573183667392" target="_blank" class="wa-option">
+                <span class="wa-label">Sede Ocaña</span>
+                <div class="wa-icon-small"><i class="fa-brands fa-whatsapp"></i></div>
+            </a>
+        </div>
+        <button id="whatsapp-toggle" class="whatsapp-btn">
+            <i class="fa-brands fa-whatsapp" id="wa-main-icon"></i>
+            <i class="fa-solid fa-xmark" id="wa-close-icon" style="display: none;"></i>
+        </button>
+    </div>
+
+
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
